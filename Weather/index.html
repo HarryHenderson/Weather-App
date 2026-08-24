@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Weather World Map Ultra</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="weather-effects" id="weatherEffects" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <section class="hero-card glass-card">
+      <div class="royal-badge">♛ Royal Forecast Palace</div>
+      <h1>Golden Weather World Map Ultra</h1>
+      <p class="subtitle">Click a glowing pin, search a city, zoom the map, save favourites and watch the weather effects change.</p>
+
+      <form id="cityForm" class="search-panel">
+        <input id="cityInput" type="text" placeholder="Search any city, e.g. Birmingham, Lagos, Tokyo" autocomplete="off" />
+        <button type="submit">Search Weather</button>
+      </form>
+
+      <div class="map-tools">
+        <button type="button" id="zoomIn">＋ Zoom</button>
+        <button type="button" id="zoomOut">－ Zoom</button>
+        <button type="button" id="resetMap">Reset</button>
+        <button type="button" id="saveFavourite">⭐ Save Favourite</button>
+      </div>
+
+      <div class="quick-buttons" aria-label="Quick city buttons">
+          <button type="button" data-city="London" data-country="United Kingdom" data-lat="51.5072" data-lon="-0.1276">London</button>
+          <button type="button" data-city="Paris" data-country="France" data-lat="48.8566" data-lon="2.3522">Paris</button>
+          <button type="button" data-city="Dubai" data-country="United Arab Emirates" data-lat="25.2048" data-lon="55.2708">Dubai</button>
+          <button type="button" data-city="Abuja" data-country="Nigeria" data-lat="9.0765" data-lon="7.3986">Abuja</button>
+          <button type="button" data-city="New York" data-country="USA" data-lat="40.7128" data-lon="-74.006">New York</button>
+          <button type="button" data-city="Tokyo" data-country="Japan" data-lat="35.6762" data-lon="139.6503">Tokyo</button>
+          <button type="button" data-city="Sydney" data-country="Australia" data-lat="-33.8688" data-lon="151.2093">Sydney</button>
+          <button type="button" data-city="Los Angeles" data-country="USA" data-lat="34.0522" data-lon="-118.2437">Los Angeles</button>
+          <button type="button" data-city="Mexico City" data-country="Mexico" data-lat="19.4326" data-lon="-99.1332">Mexico City</button>
+          <button type="button" data-city="Rio de Janeiro" data-country="Brazil" data-lat="-22.9068" data-lon="-43.1729">Rio de Janeiro</button>
+          <button type="button" data-city="Buenos Aires" data-country="Argentina" data-lat="-34.6037" data-lon="-58.3816">Buenos Aires</button>
+          <button type="button" data-city="Cape Town" data-country="South Africa" data-lat="-33.9249" data-lon="18.4241">Cape Town</button>
+          <button type="button" data-city="Cairo" data-country="Egypt" data-lat="30.0444" data-lon="31.2357">Cairo</button>
+          <button type="button" data-city="Mumbai" data-country="India" data-lat="19.076" data-lon="72.8777">Mumbai</button>
+          <button type="button" data-city="Beijing" data-country="China" data-lat="39.9042" data-lon="116.4074">Beijing</button>
+          <button type="button" data-city="Seoul" data-country="South Korea" data-lat="37.5665" data-lon="126.978">Seoul</button>
+      </div>
+
+      <p id="statusText" class="status-text">Loading royal weather...</p>
+    </section>
+
+    <section class="weather-card glass-card">
+      <div class="weather-top">
+        <div>
+          <p class="label">Current Location</p>
+          <h2 id="locationName">Royal City</h2>
+          <p id="countryName" class="country-name">Choose a pin on the map</p>
+        </div>
+        <div id="weatherIcon" class="weather-icon">☀️</div>
+      </div>
+
+      <div class="temperature-row">
+        <span id="temperature">--°C</span>
+        <p id="description">Waiting for forecast...</p>
+      </div>
+
+      <div class="stats-grid">
+        <article><span>💧</span><p>Humidity</p><strong id="humidity">--</strong></article>
+        <article><span>🌬️</span><p>Wind</p><strong id="wind">--</strong></article>
+        <article><span>⚖️</span><p>Pressure</p><strong id="pressure">--</strong></article>
+        <article><span>👑</span><p>Royal Mood</p><strong id="royalMood">Golden</strong></article>
+      </div>
+
+      <section class="forecast-box">
+        <div class="forecast-head">
+          <p class="label">Forecast</p>
+          <strong>Next royal days</strong>
+        </div>
+        <div id="forecastGrid" class="forecast-grid">
+          <article>Pick a city to load the forecast.</article>
+        </div>
+      </section>
+    </section>
+
+    <section class="map-card glass-card">
+      <div class="map-heading">
+        <div>
+          <p class="label">Interactive Map</p>
+          <h2>Click a Royal Weather Pin</h2>
+        </div>
+        <p class="map-tip">Now with 55 clickable world pins.</p>
+      </div>
+
+      <div class="world-map-viewport" id="mapViewport">
+        <div class="flight-line" id="flightLine"></div>
+        <div class="world-map" id="worldMap">
+          <svg viewBox="0 0 1000 500" role="img" aria-label="Stylised world map">
+            <defs>
+              <linearGradient id="landGold" x1="0" x2="1">
+                <stop offset="0%" stop-color="#f8dd74" />
+                <stop offset="55%" stop-color="#d4a32f" />
+                <stop offset="100%" stop-color="#fff1a8" />
+              </linearGradient>
+              <radialGradient id="royalSea" cx="50%" cy="35%" r="80%">
+                <stop offset="0%" stop-color="#163b64" />
+                <stop offset="60%" stop-color="#071426" />
+                <stop offset="100%" stop-color="#03070f" />
+              </radialGradient>
+            </defs>
+            <rect width="1000" height="500" rx="34" fill="url(#royalSea)" />
+            <ellipse class="night-shade" cx="150" cy="260" rx="190" ry="310" />
+            <ellipse class="day-glow" cx="760" cy="165" rx="230" ry="150" />
+
+            <path class="sea-line" d="M40 120 C210 80 290 150 420 110 C590 60 650 140 790 100 C900 70 950 110 980 95" />
+            <path class="sea-line" d="M20 330 C180 290 300 360 430 310 C560 260 650 350 820 300 C910 275 960 310 990 290" />
+
+            <path class="continent" d="M105 120 C70 140 58 220 105 260 C148 303 220 275 242 332 C262 385 330 352 318 294 C308 248 370 210 320 160 C268 108 178 105 105 120Z" />
+            <path class="continent" d="M330 108 C395 68 485 97 513 160 C548 232 479 262 427 236 C389 218 342 185 330 108Z" />
+            <path class="continent" d="M455 250 C522 239 581 281 591 345 C603 414 548 459 505 426 C468 398 436 331 455 250Z" />
+            <path class="continent" d="M545 130 C620 75 765 90 840 150 C910 205 842 281 735 260 C641 240 570 230 545 130Z" />
+            <path class="continent" d="M705 300 C760 270 840 295 865 350 C895 415 800 430 735 395 C690 370 675 330 705 300Z" />
+          </svg>
+        <button class="map-pin" style="--x:45%;--y:31%" data-city="London" data-country="United Kingdom" data-lat="51.5072" data-lon="-0.1276" title="London, United Kingdom"><span>London</span></button>
+        <button class="map-pin" style="--x:49%;--y:35%" data-city="Paris" data-country="France" data-lat="48.8566" data-lon="2.3522" title="Paris, France"><span>Paris</span></button>
+        <button class="map-pin" style="--x:60%;--y:44%" data-city="Dubai" data-country="United Arab Emirates" data-lat="25.2048" data-lon="55.2708" title="Dubai, United Arab Emirates"><span>Dubai</span></button>
+        <button class="map-pin" style="--x:48%;--y:56%" data-city="Abuja" data-country="Nigeria" data-lat="9.0765" data-lon="7.3986" title="Abuja, Nigeria"><span>Abuja</span></button>
+        <button class="map-pin" style="--x:27%;--y:43%" data-city="New York" data-country="USA" data-lat="40.7128" data-lon="-74.006" title="New York, USA"><span>New York</span></button>
+        <button class="map-pin" style="--x:79%;--y:40%" data-city="Tokyo" data-country="Japan" data-lat="35.6762" data-lon="139.6503" title="Tokyo, Japan"><span>Tokyo</span></button>
+        <button class="map-pin" style="--x:82%;--y:72%" data-city="Sydney" data-country="Australia" data-lat="-33.8688" data-lon="151.2093" title="Sydney, Australia"><span>Sydney</span></button>
+        <button class="map-pin" style="--x:17%;--y:46%" data-city="Los Angeles" data-country="USA" data-lat="34.0522" data-lon="-118.2437" title="Los Angeles, USA"><span>Los Angeles</span></button>
+        <button class="map-pin" style="--x:23%;--y:55%" data-city="Mexico City" data-country="Mexico" data-lat="19.4326" data-lon="-99.1332" title="Mexico City, Mexico"><span>Mexico City</span></button>
+        <button class="map-pin" style="--x:38%;--y:73%" data-city="Rio de Janeiro" data-country="Brazil" data-lat="-22.9068" data-lon="-43.1729" title="Rio de Janeiro, Brazil"><span>Rio de Janeiro</span></button>
+        <button class="map-pin" style="--x:35%;--y:82%" data-city="Buenos Aires" data-country="Argentina" data-lat="-34.6037" data-lon="-58.3816" title="Buenos Aires, Argentina"><span>Buenos Aires</span></button>
+        <button class="map-pin" style="--x:50%;--y:82%" data-city="Cape Town" data-country="South Africa" data-lat="-33.9249" data-lon="18.4241" title="Cape Town, South Africa"><span>Cape Town</span></button>
+        <button class="map-pin" style="--x:53%;--y:44%" data-city="Cairo" data-country="Egypt" data-lat="30.0444" data-lon="31.2357" title="Cairo, Egypt"><span>Cairo</span></button>
+        <button class="map-pin" style="--x:65%;--y:54%" data-city="Mumbai" data-country="India" data-lat="19.076" data-lon="72.8777" title="Mumbai, India"><span>Mumbai</span></button>
+        <button class="map-pin" style="--x:73%;--y:38%" data-city="Beijing" data-country="China" data-lat="39.9042" data-lon="116.4074" title="Beijing, China"><span>Beijing</span></button>
+        <button class="map-pin" style="--x:76%;--y:40%" data-city="Seoul" data-country="South Korea" data-lat="37.5665" data-lon="126.978" title="Seoul, South Korea"><span>Seoul</span></button>
+        <button class="map-pin" style="--x:56%;--y:26%" data-city="Moscow" data-country="Russia" data-lat="55.7558" data-lon="37.6173" title="Moscow, Russia"><span>Moscow</span></button>
+        <button class="map-pin" style="--x:91%;--y:78%" data-city="Auckland" data-country="New Zealand" data-lat="-36.8509" data-lon="174.7645" title="Auckland, New Zealand"><span>Auckland</span></button>
+        <button class="map-pin" style="--x:70%;--y:62%" data-city="Singapore" data-country="Singapore" data-lat="1.3521" data-lon="103.8198" title="Singapore, Singapore"><span>Singapore</span></button>
+        <button class="map-pin" style="--x:28%;--y:36%" data-city="Toronto" data-country="Canada" data-lat="43.6532" data-lon="-79.3832" title="Toronto, Canada"><span>Toronto</span></button>
+        <button class="map-pin" style="--x:16%;--y:35%" data-city="Vancouver" data-country="Canada" data-lat="49.2827" data-lon="-123.1207" title="Vancouver, Canada"><span>Vancouver</span></button>
+        <button class="map-pin" style="--x:25%;--y:41%" data-city="Chicago" data-country="USA" data-lat="41.8781" data-lon="-87.6298" title="Chicago, USA"><span>Chicago</span></button>
+        <button class="map-pin" style="--x:29%;--y:58%" data-city="Miami" data-country="USA" data-lat="25.7617" data-lon="-80.1918" title="Miami, USA"><span>Miami</span></button>
+        <button class="map-pin" style="--x:10%;--y:22%" data-city="Anchorage" data-country="USA" data-lat="61.2181" data-lon="-149.9003" title="Anchorage, USA"><span>Anchorage</span></button>
+        <button class="map-pin" style="--x:41%;--y:20%" data-city="Reykjavik" data-country="Iceland" data-lat="64.1466" data-lon="-21.9426" title="Reykjavik, Iceland"><span>Reykjavik</span></button>
+        <button class="map-pin" style="--x:48%;--y:42%" data-city="Madrid" data-country="Spain" data-lat="40.4168" data-lon="-3.7038" title="Madrid, Spain"><span>Madrid</span></button>
+        <button class="map-pin" style="--x:52%;--y:42%" data-city="Rome" data-country="Italy" data-lat="41.9028" data-lon="12.4964" title="Rome, Italy"><span>Rome</span></button>
+        <button class="map-pin" style="--x:51%;--y:33%" data-city="Berlin" data-country="Germany" data-lat="52.52" data-lon="13.405" title="Berlin, Germany"><span>Berlin</span></button>
+        <button class="map-pin" style="--x:55%;--y:47%" data-city="Athens" data-country="Greece" data-lat="37.9838" data-lon="23.7275" title="Athens, Greece"><span>Athens</span></button>
+        <button class="map-pin" style="--x:56%;--y:43%" data-city="Istanbul" data-country="Türkiye" data-lat="41.0082" data-lon="28.9784" title="Istanbul, Türkiye"><span>Istanbul</span></button>
+        <button class="map-pin" style="--x:55%;--y:63%" data-city="Nairobi" data-country="Kenya" data-lat="-1.2864" data-lon="36.8172" title="Nairobi, Kenya"><span>Nairobi</span></button>
+        <button class="map-pin" style="--x:47%;--y:61%" data-city="Lagos" data-country="Nigeria" data-lat="6.5244" data-lon="3.3792" title="Lagos, Nigeria"><span>Lagos</span></button>
+        <button class="map-pin" style="--x:45%;--y:60%" data-city="Accra" data-country="Ghana" data-lat="5.6037" data-lon="-0.187" title="Accra, Ghana"><span>Accra</span></button>
+        <button class="map-pin" style="--x:53%;--y:77%" data-city="Johannesburg" data-country="South Africa" data-lat="-26.2041" data-lon="28.0473" title="Johannesburg, South Africa"><span>Johannesburg</span></button>
+        <button class="map-pin" style="--x:48%;--y:47%" data-city="Marrakesh" data-country="Morocco" data-lat="31.6295" data-lon="-7.9811" title="Marrakesh, Morocco"><span>Marrakesh</span></button>
+        <button class="map-pin" style="--x:56%;--y:57%" data-city="Addis Ababa" data-country="Ethiopia" data-lat="8.9806" data-lon="38.7578" title="Addis Ababa, Ethiopia"><span>Addis Ababa</span></button>
+        <button class="map-pin" style="--x:59%;--y:48%" data-city="Riyadh" data-country="Saudi Arabia" data-lat="24.7136" data-lon="46.6753" title="Riyadh, Saudi Arabia"><span>Riyadh</span></button>
+        <button class="map-pin" style="--x:60%;--y:39%" data-city="Tehran" data-country="Iran" data-lat="35.6892" data-lon="51.389" title="Tehran, Iran"><span>Tehran</span></button>
+        <button class="map-pin" style="--x:63%;--y:52%" data-city="Karachi" data-country="Pakistan" data-lat="24.8607" data-lon="67.0011" title="Karachi, Pakistan"><span>Karachi</span></button>
+        <button class="map-pin" style="--x:66%;--y:48%" data-city="Delhi" data-country="India" data-lat="28.6139" data-lon="77.209" title="Delhi, India"><span>Delhi</span></button>
+        <button class="map-pin" style="--x:69%;--y:58%" data-city="Bangkok" data-country="Thailand" data-lat="13.7563" data-lon="100.5018" title="Bangkok, Thailand"><span>Bangkok</span></button>
+        <button class="map-pin" style="--x:70%;--y:68%" data-city="Jakarta" data-country="Indonesia" data-lat="-6.2088" data-lon="106.8456" title="Jakarta, Indonesia"><span>Jakarta</span></button>
+        <button class="map-pin" style="--x:74%;--y:55%" data-city="Manila" data-country="Philippines" data-lat="14.5995" data-lon="120.9842" title="Manila, Philippines"><span>Manila</span></button>
+        <button class="map-pin" style="--x:74%;--y:50%" data-city="Hong Kong" data-country="China" data-lat="22.3193" data-lon="114.1694" title="Hong Kong, China"><span>Hong Kong</span></button>
+        <button class="map-pin" style="--x:75%;--y:44%" data-city="Shanghai" data-country="China" data-lat="31.2304" data-lon="121.4737" title="Shanghai, China"><span>Shanghai</span></button>
+        <button class="map-pin" style="--x:70%;--y:30%" data-city="Ulaanbaatar" data-country="Mongolia" data-lat="47.8864" data-lon="106.9057" title="Ulaanbaatar, Mongolia"><span>Ulaanbaatar</span></button>
+        <button class="map-pin" style="--x:68%;--y:53%" data-city="Bangladesh Dhaka" data-country="Bangladesh" data-lat="23.8103" data-lon="90.4125" title="Bangladesh Dhaka, Bangladesh"><span>Bangladesh Dhaka</span></button>
+        <button class="map-pin" style="--x:75%;--y:74%" data-city="Perth" data-country="Australia" data-lat="-31.9523" data-lon="115.8613" title="Perth, Australia"><span>Perth</span></button>
+        <button class="map-pin" style="--x:81%;--y:78%" data-city="Melbourne" data-country="Australia" data-lat="-37.8136" data-lon="144.9631" title="Melbourne, Australia"><span>Melbourne</span></button>
+        <button class="map-pin" style="--x:9%;--y:58%" data-city="Honolulu" data-country="USA" data-lat="21.3069" data-lon="-157.8583" title="Honolulu, USA"><span>Honolulu</span></button>
+        <button class="map-pin" style="--x:29%;--y:82%" data-city="Santiago" data-country="Chile" data-lat="-33.4489" data-lon="-70.6693" title="Santiago, Chile"><span>Santiago</span></button>
+        <button class="map-pin" style="--x:29%;--y:69%" data-city="Lima" data-country="Peru" data-lat="-12.0464" data-lon="-77.0428" title="Lima, Peru"><span>Lima</span></button>
+        <button class="map-pin" style="--x:31%;--y:62%" data-city="Bogotá" data-country="Colombia" data-lat="4.711" data-lon="-74.0721" title="Bogotá, Colombia"><span>Bogotá</span></button>
+        <button class="map-pin" style="--x:33%;--y:58%" data-city="Caracas" data-country="Venezuela" data-lat="10.4806" data-lon="-66.9036" title="Caracas, Venezuela"><span>Caracas</span></button>
+        <button class="map-pin" style="--x:29%;--y:55%" data-city="Havana" data-country="Cuba" data-lat="23.1136" data-lon="-82.3666" title="Havana, Cuba"><span>Havana</span></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="glass-card city-panel">
+      <div class="panel-title">
+        <div>
+          <p class="label">World Cities</p>
+          <h2>Pin List</h2>
+        </div>
+        <input id="pinFilter" type="text" placeholder="Filter pins..." />
+      </div>
+      <div id="cityList" class="city-list"></div>
+    </aside>
+
+    <aside class="glass-card favourites-panel">
+      <div class="panel-title">
+        <div>
+          <p class="label">Saved Places</p>
+          <h2>Favourites</h2>
+        </div>
+        <button type="button" id="clearFavourites">Clear</button>
+      </div>
+      <div id="favouritesList" class="city-list small"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="enhanced.js"></script>
+</body>
+</html>
